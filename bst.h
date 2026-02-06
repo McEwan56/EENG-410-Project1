@@ -19,17 +19,17 @@ class BST{
 
         BST();
 
-        BST(int val);
+        BST(float val);
 
-        void insert(int value);
+        void insert(float value);
 
-        bool find(int value);
+        bool find(float value);
 
-        void remove(int value);
+        void remove(float value);
 
-        int findMax();
+        float findMax();
 
-        int findMin();
+        float findMin();
 
         void printInOrder();
 
@@ -43,9 +43,9 @@ class BST{
 
         int size;
 
-        Node* remove(Node * node, int value);
+        Node* remove(Node * node, float value);
 
-        Node* insert(Node * node, int value);
+        Node* insert(Node * node, float value);
 
         void printInOrder(Node * node);
 
@@ -53,11 +53,11 @@ class BST{
 
         void printPostOrder(Node * node);
 
-        int findMax(Node * node);
+        float findMax(Node * node);
 
-        int findMin(Node * node);
+        float findMin(Node * node);
 
-        bool find(Node * node, int value);
+        bool find(Node * node, float value);
 };
 
 

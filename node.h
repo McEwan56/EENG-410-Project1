@@ -12,13 +12,13 @@ class Node{
 
     public:
 
-        Node(int val){
+        Node(float val){
             value = val;
             leftChild = nullptr;
             rightChild = nullptr;
         }
 
-        int value;
+        float value;
         Node * leftChild;
         Node * rightChild;
 };

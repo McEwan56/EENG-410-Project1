@@ -23,7 +23,7 @@ BST::BST() {
  *  Returns: N/A
  *  Description: Explicit value constructor for BST class, creates a bst with root node having value "val"
 */
-BST::BST(int val) {
+BST::BST(float val) {
     root = new Node(val);
     size = 1;
 }
@@ -40,7 +40,7 @@ int BST::getSize() {
  *  Returns: N/A (Void)
  *  Description: Takes a value and calls the private version of insert to add a node containing val to tree
 */
-void BST::insert(int value) {
+void BST::insert(float value) {
     root = insert(root, value);
     this->size++;
 }
@@ -49,7 +49,7 @@ void BST::insert(int value) {
  *  Returns: Node pointer
  *  Description: Accepts a value and a node* and recursively finds where value fits on BST, then creates a new node at that location
 */
-Node* BST::insert(Node* node, int value) {
+Node* BST::insert(Node* node, float value) {
     if(node == nullptr) {
         return new Node(value);
     } else if (value < node->value) {
@@ -145,7 +145,7 @@ void BST::printPostOrder(Node* node) {
  *  Returns: Bool
  *  Description: Accepts an int and calls private find(), returns true if int is found or false if not
 */
-bool BST::find(int value) {
+bool BST::find(float value) {
     //Checks tree for value
     return find(root, value);
 }
@@ -154,7 +154,7 @@ bool BST::find(int value) {
  *  Returns: Bool
  *  Description: Recursively traverses BST and checks if any node contains an accepted value, returns true if found or false if not
 */
-bool BST::find(Node* node, int value) {
+bool BST::find(Node* node, float value) {
     //Base Case: If end of a branch (leaf) is reached and value is not found 
     if(node == nullptr) {
         return false;
@@ -171,7 +171,7 @@ bool BST::find(Node* node, int value) {
  *  Returns: An int
  *  Description: public helper function to call the private findMin function
 */
-int BST::findMin() {
+float BST::findMin() {
     if(root == nullptr) {
         std::cout << "BST is empty" << std::endl;
         return NULL;
@@ -183,7 +183,7 @@ int BST::findMin() {
  *  Returns: an int
  *  Description: Finds the min value in a BST by recursively traveling down the left branch and returns it
 */
-int BST::findMin(Node* node) {
+float BST::findMin(Node* node) {
     //Base case: Nodes left child is = to nullptr, which means node is the smallest value in list
     if(node->leftChild == nullptr) {
         return node->value;
@@ -196,7 +196,7 @@ int BST::findMin(Node* node) {
  *  Returns: an int
  *  Description: public helper function to call the private findMax function
 */
-int BST::findMax() {
+float BST::findMax() {
     if(root == nullptr) {
         std::cout << "BST is empty" << std::endl;
         //returning null for now...
@@ -209,7 +209,7 @@ int BST::findMax() {
  *  Returns: an int
  *  Description: Finds the max value in a BST by recursively traveling down the right branch and returns it
 */
-int BST::findMax(Node* node) {
+float BST::findMax(Node* node) {
     //Base case: Nodes right child is = to nullptr, which means node is the largest value in list
     if(node->rightChild == nullptr) {
         return node->value;
@@ -222,7 +222,7 @@ int BST::findMax(Node* node) {
  *  Returns: N/A (Void)
  *  Description: public helper function to call the private, recursive delete function and deletes the node returned by it
 */
-void BST::remove(int value) {
+void BST::remove(float value) {
     remove(root, value);
 }
 
@@ -230,7 +230,7 @@ void BST::remove(int value) {
  *  Returns: a Node pointer
  *  Description: Finds a node in list with a specific value, deletes it and replaces the deleted node
 */
-Node* BST::remove(Node* node, int value) {
+Node* BST::remove(Node* node, float value) {
     //Base Case: End of branch (leaf) and value has not been found
     if(node == nullptr) {
         return node;
