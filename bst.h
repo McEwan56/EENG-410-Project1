@@ -10,6 +10,7 @@
 
 #include "node.h"
 #include <iostream>
+#include <vector>
 
 class BST{
 
@@ -23,9 +24,13 @@ class BST{
 
         void insert(float value);
 
+        void insert(float value, std::vector<float> vec);
+
         bool find(float value);
 
         void remove(float value);
+
+        Node* removeMin();
 
         float findMax();
 
@@ -45,7 +50,11 @@ class BST{
 
         Node* remove(Node * node, float value);
 
+        Node* removeMin(Node* node);
+
         Node* insert(Node * node, float value);
+
+        Node* insert(Node * node, float value, std::vector<float> vec);
 
         void printInOrder(Node * node);
 

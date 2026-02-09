@@ -10,11 +10,13 @@
 
 //Includes
 #include <iostream>
-#include "bst.h"
-#include "node.h"
 #include <vector>
 #include <cmath>
 #include <limits>
+
+#include "bst.h"
+#include "node.h"
+#include "quicksort.h"
 
 //For convienience
 using std::cout;
@@ -24,11 +26,13 @@ using std::endl;
 
 //Global Array
 float probabilities[] = {0.01, 0.02, 0.07, 0.12, 0.13, 0.3, 0.13, 0.12, 0.07, 0.02, 0.01};
+vector<float> quantities;
 
 //Helper function declaration
 float findAvgLength(int ent, vector<float> prob, vector<int> lengths);
-void findLengths(int ext, vector<float> prob, vector<int> lengths);
+void findLengths(vector<float> uniq, vector<int> *lengths, vector<float> occurences);
 void fillCodeProb(vector<float> *prob, int extension);
+void findUniqueProb(vector<float> *uniq, vector<float> prob);
 void printVector(vector<float> prob);
 void createTree(vector<float> prob, int extension);
 
@@ -38,11 +42,17 @@ int main() {
     int extension = 1; // Find 1st extension by default
     int entries = 0;
     float avgL = 0;
+    float min1, min2;
 
-    vector<float> prob;
+    vector<float> prob, uniq, occur;
     vector<int> length;
+
+    Node* node1;
+    Node* node2;
     
     BST tree; // Creates the main tree used for computing all the huffman codes
+
+    QuickSort * quickSort = new QuickSort();
 
     /** There are 11 possible combinations of dice rolls 2 - 12
      *  A standard set of dice has a triangular distribution
@@ -77,12 +87,57 @@ int main() {
 
     //Defining size of the array of vectors for the specified extension
     entries = std::pow(11, extension);
-    
     fillCodeProb(&prob, extension);
 
-    // cout << "Vector: ";
-    // printVector(prob);
-    avgL = findAvgLength(entries, prob, length);
+    // Fill tree
+    for(int i = 0; i < prob.size(); i++) {
+        tree.insert(prob.at(i));
+    }
+
+    while(tree.getSize() != 1) {
+        occur.clear();
+        node1 = tree.removeMin();
+        node2 = tree.removeMin();
+
+        if(node1->vector.size() > 0) { 
+            if((node2->vector.size() > 0)) { //Vector 1 and 2 are not empty
+                occur.insert(occur.end(), node1->vector.begin(), node1->vector.end());
+                occur.insert(occur.end(), node1->vector.begin(), node1->vector.end());
+                occur.insert(occur.end(), node2->vector.begin(), node2->vector.end());
+                occur.insert(occur.end(), node2->vector.begin(), node2->vector.end());
+
+                tree.insert((node1->value + node2->value), occur);
+            } else { //Only vector 1 is not empty
+                occur.insert(occur.end(), node1->vector.begin(), node1->vector.end());
+                occur.insert(occur.end(), node1->vector.begin(), node1->vector.end());
+                occur.push_back(node2->value);
+
+                tree.insert((node1->value + node2->value), occur);
+            }
+        } else if((node2->vector.size() > 0)) { // Only vector 2 is not empty
+            occur.insert(occur.end(), node2->vector.begin(), node2->vector.end());
+            occur.insert(occur.end(), node2->vector.begin(), node2->vector.end());
+            occur.push_back(node1->value);
+
+            tree.insert((node1->value + node2->value), occur);
+        } else { // both vectors are empty
+            occur.push_back(node1->value);
+            occur.push_back(node2->value);
+
+            tree.insert((node1->value + node2->value), occur);
+        }
+    }
+    
+    quickSort->doSort(prob);
+    findUniqueProb(&uniq, prob);
+    quickSort->doSort(occur);
+    quickSort->doSort(uniq);
+    findLengths(uniq, &length, occur);
+
+    avgL = findAvgLength(entries, uniq, length);
+    cout << avgL << endl;
+
+    delete quickSort;
 }
 
 // Helper Function definitions
@@ -130,14 +185,41 @@ void fillCodeProb(vector<float> *prob, int extension) {
 }
 
 float findAvgLength(int ent, vector<float> prob, vector<int> lengths) {
-    float sum;
+    float sum = 0;
 
     for (int i = 0; i < ent; i++) { 
-        sum = prob.at(i) * lengths.at(i);
+        sum += prob.at(i) * lengths.at(i);
     }
 
     return sum;
 }
 
+void findUniqueProb(vector<float> *uniq, vector<float> prob) { 
+    float curr = prob.at(0);
+    uniq->push_back(curr);
+    for(int i = 1; i < prob.size(); i++) {
+        if(prob.at(i) != curr) {
+            curr = prob.at(i);
+            uniq->push_back(curr);
+        }
+    }
+}
 
-void findLengths(int ext, vector<float> prob, vector<int> lengths);
+
+void findLengths(vector<float> uniq, vector<int> * lengths, vector<float> occurences) {
+    //Occurences and Uniq must be sorted in the same manner
+    int index = 0;
+    lengths->clear();
+    lengths->push_back(1);
+
+    for(int i = 0; i < occurences.size(); i++) {
+        if(uniq.at(index) != occurences.at(i)) {
+            index++;
+            lengths->push_back(1);
+        } else {
+            lengths->at(index) = lengths->at(index) + 1;
+        }
+    }
+}
+
+//a.insert(a.end(), b.begin(), b.end());

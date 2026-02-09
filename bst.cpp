@@ -45,6 +45,11 @@ void BST::insert(float value) {
     this->size++;
 }
 
+void BST::insert(float value, std::vector<float> vec) {
+    root = insert(root, value, vec);
+    this->size++;
+}
+
 /** Method Name: private insert()
  *  Returns: Node pointer
  *  Description: Accepts a value and a node* and recursively finds where value fits on BST, then creates a new node at that location
@@ -56,6 +61,17 @@ Node* BST::insert(Node* node, float value) {
         node->leftChild = insert(node->leftChild, value);
     } else {
         node->rightChild = insert(node->rightChild, value);
+    }
+    return node;
+}
+
+Node* BST::insert(Node* node, float value, std::vector<float> vec) {
+    if(node == nullptr) {
+        return new Node(value, vec);
+    } else if (value < node->value) {
+        node->leftChild = insert(node->leftChild, value, vec);
+    } else {
+        node->rightChild = insert(node->rightChild, value, vec);
     }
     return node;
 }
@@ -190,6 +206,22 @@ float BST::findMin(Node* node) {
     }
     //Continue going down the left branch
     return findMin(node->leftChild);
+}
+
+Node* BST::removeMin() {
+    return removeMin(root);
+}
+
+Node* BST::removeMin(Node* node) {
+    //Base case: Nodes left child is = to nullptr, which means node is the smallest value in list
+    if(node->leftChild == nullptr) {
+        Node* temp = node->leftChild;
+        size--;
+        delete node;
+        return temp;
+    }
+    //Continue going down the left branch
+    return removeMin(node->leftChild);
 }
 
 /** Method Name: public findMax()
